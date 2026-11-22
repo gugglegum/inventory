@@ -103,14 +103,12 @@
     grid-column: 2 / 4;
     grid-row: 2;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     min-width: 0;
-    gap: 0.5em;
+    gap: 0.25em;
     margin-top: 0.12em;
 }
 .post-card__text {
-    flex: 1 1 auto;
-    min-width: 0;
     overflow: hidden;
     color: #6c757d;
     font-size: 0.82em;
@@ -120,7 +118,6 @@
 }
 .post-card__photos {
     display: flex;
-    flex: 0 1 auto;
     flex-wrap: wrap;
     align-items: center;
     min-width: 0;
