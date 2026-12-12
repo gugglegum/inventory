@@ -91,8 +91,8 @@ abstract class ImageResize
             if ($ort == 8 || $ort == 7) {
                 $img = self::rotateImage($img, 90);
             }
-            if (($ort == 5 || $ort == 4 || $ort == 7) && !imageflip($img, IMG_FLIP_HORIZONTAL)) {
-                throw new Exception('Unable to flip JPEG image according to EXIF orientation');
+            if ($ort == 5 || $ort == 4 || $ort == 7) {
+                imageflip($img, IMG_FLIP_HORIZONTAL);
             }
         }
 
@@ -139,10 +139,7 @@ abstract class ImageResize
         $d_img_y = (int) round((float) $s_img_y / $scale);
 
         if ($d_img = imagecreatetruecolor($d_img_x, $d_img_y)) {
-            if (!imagecopyresampled($d_img, $image, 0, 0, 0, 0, $d_img_x, $d_img_y, $s_img_x, $s_img_y)) {
-                throw new Exception('Can\'t resample image');
-            }
-            imagedestroy($image);
+            imagecopyresampled($d_img, $image, 0, 0, 0, 0, $d_img_x, $d_img_y, $s_img_x, $s_img_y);
             return $crop ? self::cropImageCenter($d_img, $width, $height) : $d_img;
         } else {
             throw new Exception('Can\'t create new image with imagecreatetruecolor()');
@@ -165,9 +162,7 @@ abstract class ImageResize
 
         $srcWidth = imagesx($srcImage);
         $srcHeight = imagesy($srcImage);
-        if (!imagecopy($dstImage, $srcImage, 0, 0, (int) round(($srcWidth - $width) / 2), (int) round(($srcHeight - $height) / 2), $width, $height)) {
-            throw new Exception('Can\'t copy cropped image area');
-        }
+        imagecopy($dstImage, $srcImage, 0, 0, (int) round(($srcWidth - $width) / 2), (int) round(($srcHeight - $height) / 2), $width, $height);
 
         return $dstImage;
     }

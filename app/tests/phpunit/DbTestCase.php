@@ -197,7 +197,6 @@ abstract class DbTestCase extends TestCase
 
         imagefill($image, 0, 0, $color);
         self::assertTrue(imagejpeg($image, $file), 'Не удалось записать тестовое JPEG-изображение.');
-        imagedestroy($image);
 
         return $file;
     }

@@ -2,7 +2,7 @@
 <psalm
     errorLevel="2"
     resolveFromConfigFile="true"
-    phpVersion="8.4"
+    phpVersion="8.5"
     autoloader="tests/static-analysis/bootstrap.php"
     cacheDirectory="/tmp/stockhub-psalm"
 >

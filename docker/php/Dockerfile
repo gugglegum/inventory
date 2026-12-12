@@ -1,4 +1,4 @@
-FROM php:8.4-fpm
+FROM php:8.5.12-fpm-trixie@sha256:237a126ccaf0a26348c272fe71155e69a69f827b3c921178f7367e376cd8758d
 
 # Переключаемся на root для изменения UID/GID
 USER root

@@ -60,7 +60,7 @@ final class CurlOidcHttpTransport implements OidcHttpTransportInterface
         $options = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_HEADER => false,
-            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_FOLLOWLOCATION => 0,
             CURLOPT_MAXREDIRS => 0,
             CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
             CURLOPT_CONNECTTIMEOUT => $timeoutSeconds,
@@ -96,7 +96,7 @@ final class CurlOidcHttpTransport implements OidcHttpTransportInterface
                 throw new OidcException("OIDC HTTP request returned status {$status}.");
             }
         } finally {
-            curl_close($handle);
+            unset($handle);
         }
 
         try {
