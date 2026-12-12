@@ -46,7 +46,11 @@ fastcgi_pass stockhub-php:9000;
 
 ## Приложение
 
-Проект основан на Yii 2 Advanced Application Template. `composer.json` находится в `app/`. Минимальное требование в Composer - PHP `>=8.4`, а текущий Docker-образ использует `php:8.4-fpm`.
+Проект основан на Yii 2 Advanced Application Template. Dockerfile закрепляет `amd64/php:8.5.13-fpm-trixie` по digest. Минимальное требование в Composer — PHP `>=8.4`.
+
+В `composer.lock` зафиксирован HTML Purifier 4.19.0. Стабильная ветка пакета поддерживает PHP до 8.5, поэтому используется патч 8.5.13. [HTML Purifier на Packagist](https://packagist.org/packages/ezyang/htmlpurifier)
+
+13 декабря 2026 года на PHP 8.5.13 прошли 232 теста (2321 утверждение) с одноразовой MariaDB. Для production используется проверенный PHP-образ и `docker compose up -d --no-deps --no-build --pull never php`. После пересоздания PHP-FPM проверьте nginx и выполните reload.
 
 Ключевые зависимости и расширения:
 
