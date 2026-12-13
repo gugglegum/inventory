@@ -48,7 +48,7 @@ fastcgi_pass stockhub-php:9000;
 
 Проект основан на Yii 2 Advanced Application Template. Dockerfile закрепляет `amd64/php:8.5.13-fpm-trixie` по digest. Минимальное требование в Composer — PHP `>=8.4`.
 
-В `composer.lock` зафиксирован HTML Purifier 4.19.0. Стабильная ветка пакета поддерживает PHP до 8.5, поэтому используется патч 8.5.13. [HTML Purifier на Packagist](https://packagist.org/packages/ezyang/htmlpurifier)
+В локальном `composer.lock` зафиксирован HTML Purifier 4.19.1. Стабильная ветка пакета поддерживает PHP до 8.5, поэтому используется патч 8.5.13. [HTML Purifier на Packagist](https://packagist.org/packages/ezyang/htmlpurifier)
 
 13 декабря 2026 года на PHP 8.5.13 прошли 232 теста (2321 утверждение) с одноразовой MariaDB. Для production используется проверенный PHP-образ и `docker compose up -d --no-deps --no-build --pull never php`. После пересоздания PHP-FPM проверьте nginx и выполните reload.
 
@@ -643,10 +643,10 @@ docker compose exec php composer run quality
 
 Подключенные инструменты:
 
-- PHPUnit 13.2 - regression/integration/unit тесты из `tests/phpunit/`.
-- PHPStan 2.2 - текущий уровень `level: 3`, конфиг `phpstan.neon`.
-- Psalm 6.16 через `psalm/phar`, текущий `errorLevel="2"`, конфиг `psalm.xml`. PHAR выбран потому, что обычный пакет `vimeo/psalm` в актуальных версиях конфликтует с PHPUnit 13 по `sebastian/diff`, а старые версии Psalm не подходят для текущего PHP 8.4-стека.
-- PHPCS 3.13 - `phpcs.xml` проверяет PSR-12 на активно рефакторимом backend-контуре (`backend/controllers`, `backend/services`, `common/services`, `tests/static-analysis`), а `phpcs-compat.xml` отдельно прогоняет PHPCompatibility по широкому дереву приложения.
+- PHPUnit 13.5.2 - regression/integration/unit тесты из `tests/phpunit/`.
+- PHPStan 2.4.0 - текущий уровень `level: 3`, конфиг `phpstan.neon`.
+- Psalm 6.21.5 через `psalm/phar`, текущий `errorLevel="2"`, конфиг `psalm.xml`. PHAR выбран потому, что обычный пакет `vimeo/psalm` в актуальных версиях конфликтует с PHPUnit 13 по `sebastian/diff`, а старые версии Psalm не подходят для текущего PHP 8.4-стека.
+- PHPCS 3.13.6 - `phpcs.xml` проверяет PSR-12 на активно рефакторимом backend-контуре (`backend/controllers`, `backend/services`, `common/services`, `tests/static-analysis`), а `phpcs-compat.xml` отдельно прогоняет PHPCompatibility по широкому дереву приложения.
 
 Psalm настроен без baseline. В конфиге подавлен типичный шум Yii/PHPUnit: route action методы и тестовые классы как unused, требование `#[Override]`, шаблонные параметры Yii-классов и Yii view-контекст. View-файлы не анализируются Psalm как обычные PHP-классы, потому что в них `$this` и переданные переменные живут в контексте шаблона.
 
