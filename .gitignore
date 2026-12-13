@@ -11,6 +11,7 @@ Thumbs.db
 
 # Docker runtime data
 /db_data/
+/db_data13/
 /logs/
 
 # Local docker-compose.yml

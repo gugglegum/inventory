@@ -16,7 +16,7 @@ Stockhub - это PHP/Yii 2 приложение для домашнего ск�
 - `docker-compose.yml.example` - отслеживаемый пример compose-файла.
 - `docker-compose.yml` - локальный compose-файл, находится в корне проекта и игнорируется Git.
 - `deploy/nginx-proxy/stockhub.ru.conf.example` - tracked шаблон внешнего nginx для домашнего production.
-- `db_data/` - локальные данные MariaDB, игнорируются Git.
+- `db_data13/` - данные MariaDB 13.1.2, игнорируются Git. `db_data/` сохраняет прежний кластер.
 - `logs/` - локальные логи контейнеров/nginx, игнорируются Git.
 - `ai-docs/` - проектная память для будущих AI-агентов.
 
@@ -28,7 +28,7 @@ Stockhub - это PHP/Yii 2 приложение для домашнего ск�
 
 - `php` / контейнер `stockhub-php` - PHP-FPM, образ `stockhub-php:latest`, сборка из `docker/php/Dockerfile`.
 - `nginx` / контейнер `stockhub-nginx` - внутренний nginx приложения, образ `stockhub-nginx:latest`, сборка из `docker/nginx/Dockerfile`.
-- `db` / контейнер `stockhub-db` - MariaDB.
+- `db` / контейнер `stockhub-db` - MariaDB 13.1.2.
 
 Приложение монтируется в PHP и nginx как `/var/www/html`, а рабочая директория PHP-контейнера - `/var/www/html`. Поэтому команды Yii и Composer обычно выполняются внутри контейнера из корня `app/`.
 
@@ -423,7 +423,18 @@ GIF, JPEG, PNG и WebP. Расширение и client MIME не являютс�
 - пароль: `stockhub`
 - root-пароль: `root`
 
-Данные MariaDB лежат в `db_data/` и не коммитятся. Миграции находятся в `app/console/migrations/`.
+Данные MariaDB 13.1.2 лежат в `db_data13/`. Миграции находятся в `app/console/migrations/`.
+
+Для обновления с MariaDB 11.6.2 остановите PHP, сохраните логический дамп и
+чисто остановите `db`. Скопируйте `db_data/` в отдельный `db_data13/` с
+сохранением владельца и режима файлов. Запустите копию MariaDB 13.1.2 в
+отдельном контейнере с `MARIADB_AUTO_UPGRADE=1` и проверьте данные, учётные
+записи и значения AUTO_INCREMENT. После успешной проверки перенесите из
+`docker-compose.yml.example` образ и bind mount в игнорируемый рабочий
+Compose. Запустите `db` через `docker compose up -d --no-deps --no-build --pull never db`,
+проверьте подключение и затем запустите PHP. Исходный `db_data/` и дамп
+сохраняются. После возобновления записей перенос новых данных необходим для
+возврата к прежней базе.
 
 Полезные команды из корня репозитория:
 
